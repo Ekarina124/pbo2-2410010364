@@ -76,7 +76,7 @@ public class PanelBuku extends javax.swing.JPanel {
         cariPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
 
         cariField.setColumns(18);
-        cariField.setText("jTextField1");
+        cariField.setText(" ");
         cariPanel.add(cariField);
 
         cariButton.setText("Cari");
@@ -86,7 +86,7 @@ public class PanelBuku extends javax.swing.JPanel {
 
         add(atasPanel, java.awt.BorderLayout.NORTH);
 
-        bukuTable.setModel(model.);
+        bukuTable.setModel(model);
         bukuTable.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 bukuTableMouseClicked(evt);

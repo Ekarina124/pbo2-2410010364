@@ -83,18 +83,23 @@ public class DialogBuku extends javax.swing.JDialog {
 
         labelPanel.setLayout(new java.awt.GridLayout(0, 1, 0, 8));
 
+        kodeLabel.setLabelFor(kodeField);
         kodeLabel.setText("Kode");
         labelPanel.add(kodeLabel);
 
+        judulLabel.setLabelFor(judulField);
         judulLabel.setText("Judul");
         labelPanel.add(judulLabel);
 
+        penulisLabel.setLabelFor(penulisField);
         penulisLabel.setText("Penulis");
         labelPanel.add(penulisLabel);
 
-        tahunLabel.setText("Tahun");
+        tahunLabel.setLabelFor(tahunField);
+        tahunLabel.setText("Tahun Terbit");
         labelPanel.add(tahunLabel);
 
+        stokLabel.setLabelFor(stokSpinner);
         stokLabel.setText("Stok");
         labelPanel.add(stokLabel);
 
@@ -118,7 +123,7 @@ public class DialogBuku extends javax.swing.JDialog {
 
         bawahPanel.setLayout(new java.awt.BorderLayout());
 
-        pesanLabel.setText("jLabel1");
+        pesanLabel.setText(" ");
         bawahPanel.add(pesanLabel, java.awt.BorderLayout.SOUTH);
 
         tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));

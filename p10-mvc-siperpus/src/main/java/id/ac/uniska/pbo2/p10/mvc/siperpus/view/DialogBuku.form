@@ -57,26 +57,41 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="kodeLabel">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="kodeField"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Kode"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="judulLabel">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="judulField"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Judul"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="penulisLabel">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="penulisField"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Penulis"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="tahunLabel">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Tahun"/>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="tahunField"/>
+                </Property>
+                <Property name="text" type="java.lang.String" value="Tahun Terbit"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="stokLabel">
               <Properties>
+                <Property name="labelFor" type="java.awt.Component" editor="org.netbeans.modules.form.ComponentChooserEditor">
+                  <ComponentRef name="stokSpinner"/>
+                </Property>
                 <Property name="text" type="java.lang.String" value="Stok"/>
               </Properties>
             </Component>
@@ -128,7 +143,7 @@
       <SubComponents>
         <Component class="javax.swing.JLabel" name="pesanLabel">
           <Properties>
-            <Property name="text" type="java.lang.String" value="jLabel1"/>
+            <Property name="text" type="java.lang.String" value=" "/>
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
