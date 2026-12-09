@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.view;
+package id.ac.uniska.pbo2.siperpus.view;
 
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
-import id.ac.uniska.pbo2.p10.siperpus.model.Buku;
+import id.ac.uniska.pbo2.siperpus.model.Buku;
 import java.awt.Color;
 import java.awt.Window;
 import java.time.Year;

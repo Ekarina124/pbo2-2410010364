@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
 
-package id.ac.uniska.pbo2.p10.siperpus;
+package id.ac.uniska.pbo2.siperpus;
 
 /**
  *

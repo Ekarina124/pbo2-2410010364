@@ -2,9 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.view;
+package id.ac.uniska.pbo2.siperpus.view;
 
-import id.ac.uniska.pbo2.p10.siperpus.model.Buku;
+import id.ac.uniska.pbo2.siperpus.model.Buku;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 

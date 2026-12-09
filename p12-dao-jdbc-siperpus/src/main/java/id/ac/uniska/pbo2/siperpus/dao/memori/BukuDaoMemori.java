@@ -2,10 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.dao.memori;
+package id.ac.uniska.pbo2.siperpus.dao.memori;
 
-import id.ac.uniska.pbo2.p10.siperpus.dao.BukuDao;
-import id.ac.uniska.pbo2.p10.siperpus.model.Buku;
+import id.ac.uniska.pbo2.siperpus.dao.BukuDao;
+import id.ac.uniska.pbo2.siperpus.model.Buku;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
