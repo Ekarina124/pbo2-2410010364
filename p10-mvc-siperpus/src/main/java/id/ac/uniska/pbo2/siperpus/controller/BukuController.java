@@ -2,11 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.controller;
+package id.ac.uniska.pbo2.siperpus.controller;
 
-import id.ac.uniska.pbo2.p10.siperpus.dao.BukuDao;
-import id.ac.uniska.pbo2.p10.siperpus.model.Buku;
-import id.ac.uniska.pbo2.p10.siperpus.view.PanelBuku;
+import id.ac.uniska.pbo2.siperpus.dao.BukuDao;
+import id.ac.uniska.pbo2.siperpus.model.Buku;
+import id.ac.uniska.pbo2siperpus.view.PanelBuku;
 import java.util.List;
 
 /** 

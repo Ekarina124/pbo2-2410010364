@@ -2,13 +2,13 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus;
+package id.ac.uniska.pbo2.siperpus;
 
 import com.formdev.flatlaf.FlatLightLaf;
-import id.ac.uniska.pbo2.p10.siperpus.controller.BukuController;
-import id.ac.uniska.pbo2.p10.siperpus.dao.BukuDao;
-import id.ac.uniska.pbo2.p10.siperpus.dao.memori.BukuDaoMemori;
-import id.ac.uniska.pbo2.p10.siperpus.view.JendelaBuku;
+import id.ac.uniska.pbo2.siperpus.controller.BukuController;
+import id.ac.uniska.pbo2.siperpus.dao.BukuDao;
+import id.ac.uniska.pbo2.siperpus.dao.memori.BukuDaoMemori;
+import id.ac.uniska.pbo2siperpus.view.JendelaBuku;
 import javax.swing.SwingUtilities;
 
 /** Titik awal aplikasi: merakit model, view, dan controller. */

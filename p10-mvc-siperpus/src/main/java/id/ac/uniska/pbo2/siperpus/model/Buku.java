@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.model;
+package id.ac.uniska.pbo2.siperpus.model;
 
 /** Data satu judul buku. Nilai id 0 berarti buku belum pernah disimpan. */
 public record Buku(int id, String kode, String judul, String penulis, int tahun, int stok) {

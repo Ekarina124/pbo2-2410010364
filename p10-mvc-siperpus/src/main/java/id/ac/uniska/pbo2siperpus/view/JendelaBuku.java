@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package id.ac.uniska.pbo2.p10.siperpus.view;
+package id.ac.uniska.pbo2siperpus.view;
 
 /**
  *
@@ -10,6 +10,7 @@ package id.ac.uniska.pbo2.p10.siperpus.view;
  */
 public class JendelaBuku extends javax.swing.JFrame {
     
+    private PanelBuku bukuPanel;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaBuku.class.getName());
 
     /**
@@ -17,6 +18,9 @@ public class JendelaBuku extends javax.swing.JFrame {
      */
     public JendelaBuku(String judul) {
         initComponents();
+        bukuPanel = new PanelBuku();
+        getContentPane().setLayout(new java.awt.BorderLayout());
+        getContentPane().add(bukuPanel, java.awt.BorderLayout.CENTER);
         setTitle(judul);
         setSize(900, 520);
         setLocationRelativeTo(null);
@@ -31,10 +35,7 @@ public class JendelaBuku extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        bukuPanel = new id.ac.uniska.pbo2.p10.siperpus.view.PanelBuku();
-
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().add(bukuPanel, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -70,6 +71,5 @@ public class JendelaBuku extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private id.ac.uniska.pbo2.p10.siperpus.view.PanelBuku bukuPanel;
     // End of variables declaration//GEN-END:variables
 }
