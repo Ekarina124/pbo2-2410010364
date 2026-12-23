@@ -1,6 +1,6 @@
-# P12: Integrasi GUI dan Database dengan DAO (SiPerpus)
+# P14: Transaksi, Laporan, dan Uji Kegunaan (SiPerpus)
 
-Tugas individual (formatif) Pemrograman Berbasis Objek 2 (TIF1508), Pertemuan 12.
+Tugas individual (formatif) Pemrograman Berbasis Objek 2 (TIF1508), Pertemuan 14.
 
 |               |                                        |
 | ------------- | -------------------------------------- |
@@ -8,97 +8,90 @@ Tugas individual (formatif) Pemrograman Berbasis Objek 2 (TIF1508), Pertemuan 12
 | NIM           | 2410010364                             |
 | Kelas         | 5C REG BJM                             |
 | Program Studi | Teknik Informatika, UNISKA Banjarmasin |
-| Proyek        | `p12-dao-jdbc-siperpus`                |
+| Proyek        | `p14-transaksi-laporan`                |
 
 ## Deskripsi Singkat
 
-Aplikasi desktop Java Swing untuk mengelola data buku (tampil, cari, tambah, ubah, hapus) dengan pola **MVC** dan **DAO dengan JDBC**. Pada Pertemuan 10 data disimpan di memori (`BukuDaoMemori`) sehingga hilang saat aplikasi ditutup. Pada Pertemuan 12 penyimpanan diganti ke database **MySQL** (`pbo2_perpustakaan`) melalui `BukuDaoJdbc`, tanpa mengubah view dan controller.
+Aplikasi desktop Java Swing **SiPerpus** dengan pola **MVC** dan **DAO dengan JDBC** ke database MySQL (`pbo2_perpustakaan`). Pada Pertemuan 14, seluruh halaman digabung dalam satu jendela bertab: **Buku**, **Anggota**, **Peminjaman** (pinjam dan kembali), serta **Laporan** (daftar peminjaman dan rekap per buku) yang dapat dicetak atau diekspor ke CSV.
 
 ## Struktur Paket
 
 ```
 id.ac.uniska.pbo2.siperpus
-├── AplikasiBuku.java          # merakit DAO, view, dan controller (memakai BukuDaoJdbc)
-├── config
-│   └── Database.java         # satu-satunya tempat membuka koneksi (baca config.properties)
-├── model
-│   └── Buku.java
-├── dao
-│   ├── BukuDao.java           # kontrak akses data
-│   └── DataAksesException.java # pembungkus SQLException (unchecked)
-├── dao.jdbc
-│   └── BukuDaoJdbc.java       # seluruh SQL tabel buku (PreparedStatement)
-├── dao.memori
-│   └── BukuDaoMemori.java     # penyimpanan di memori (dari P10, untuk pengujian)
-├── view
-│   ├── PanelBuku.java (+ .form)
-│   ├── DialogBuku.java (+ .form)
-│   ├── JendelaBuku.java (+ .form)
-│   └── BukuTableModel.java
-└── controller
-    └── BukuController.java    # setiap aksi dibungkus jalankan()
+├── AplikasiSiPerpus.java      # merakit DAO, service, view, dan controller
+├── config                     # koneksi database
+├── model                      # Buku, Anggota, Peminjaman, BarisLaporan, RekapBuku, StatusPeminjaman
+├── dao                        # interface akses data dan DataAksesException
+├── dao.jdbc                   # implementasi MySQL, termasuk LaporanDaoJdbc
+├── dao.memori                 # penyimpanan di memori untuk pengujian
+├── service                    # aturan peminjaman dan denda
+├── util                       # Format, EksporCsv, Validator
+├── view                       # JendelaUtama, panel, dialog (+ .form), table model, renderer
+└── controller                 # Buku, Anggota, Peminjaman, dan Laporan
 ```
 
-## Perubahan dari Pertemuan 10
+## Perubahan dari Pertemuan 12
 
-| File                                      | Perubahan                                                                                         |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `config/Database.java`                    | Baru                                                                                              |
-| `dao/DataAksesException.java`             | Baru                                                                                              |
-| `dao/jdbc/BukuDaoJdbc.java`               | Baru                                                                                              |
-| `controller/BukuController.java`          | Setiap aksi dibungkus `jalankan()`                                                                |
-| `AplikasiBuku.java`                       | `BukuDaoMemori.denganContoh()` menjadi `new BukuDaoJdbc()`, judul jendela diberi keterangan MySQL |
-| `Buku`, `BukuDao`, view, `BukuTableModel` | Tidak berubah                                                                                     |
+| Bagian        | Perubahan                                                         |
+| ------------- | ----------------------------------------------------------------- |
+| Jendela utama | `JendelaUtama` bertab dengan menu File dan Bantuan                |
+| Transaksi     | Halaman peminjaman dan pengembalian melalui `PeminjamanService`   |
+| Laporan       | Daftar dengan `JOIN` dan penyaring, serta rekap dengan `GROUP BY` |
+| Ekspor/cetak  | Ekspor CSV (`EksporCsv`) dan cetak tabel (`JTable.print`)         |
 
 ## Cara Menjalankan
 
-1. Pastikan JDK, Apache NetBeans, dan Laragon (MySQL) sudah terpasang.
-2. Aktifkan MySQL di Laragon, lalu pastikan database `pbo2_perpustakaan` sudah dibuat (skrip ada di folder `database`).
-3. Salin `config.example.properties` menjadi `config.properties`, lalu sesuaikan `db.url`, `db.user`, dan `db.password` bila perlu. File `config.properties` tidak ikut di-commit (ada di `.gitignore`).
-4. Clone repository ini, lalu buka proyek `p12-dao-jdbc-siperpus` di NetBeans.
-5. Klik kanan proyek, pilih **Clean and Build**.
-6. Jalankan `AplikasiBuku.java` (klik kanan, **Run File**).
+1. Pastikan JDK 21 atau lebih baru, Apache NetBeans, dan Laragon (MySQL 8) sudah terpasang.
+2. Aktifkan MySQL, lalu jalankan skrip `pbo2_perpustakaan.sql`.
+3. Sesuaikan `config.properties` (`db.url`, `db.user`, `db.password`).
+4. Buka proyek `p14-transaksi-laporan` di NetBeans, lalu **Clean and Build**.
+5. Jalankan `AplikasiSiPerpus.java` (klik kanan, **Run File**).
+6. Untuk pengujian, klik kanan proyek lalu pilih **Test**.
+
+## Bukti Pengujian
+
+![Test Results 39 test lulus](test-result.png)
 
 ## Jawaban Eksperimen Praktikum 6
 
-### Eksperimen 1: Menambah satu buku, menutup aplikasi, lalu menjalankannya lagi
+### Eksperimen 1: Mengganti `IS NULL` menjadi `= NULL`
 
-**Yang terlihat:** buku yang baru ditambahkan masih ada di tabel setelah aplikasi dijalankan ulang.
+**Yang terlihat:** Tabel "Buku yang belum dikembalikan" menjadi kosong, padahal masih ada buku yang dipinjam.
 
-**Perbandingan dengan Pertemuan 10:** pada Pertemuan 10 data disimpan di `List` dalam memori, jadi hilang saat aplikasi ditutup dan tabel kembali berisi buku contoh. Pada Pertemuan 12 data disimpan di tabel `buku` pada MySQL, sehingga tetap ada walaupun aplikasi ditutup.
+**Alasannya:** Di SQL, perbandingan `= NULL` tidak pernah bernilai benar (selalu menghasilkan `UNKNOWN`), sehingga tidak ada baris yang lolos seleksi. Nilai kosong harus diperiksa menggunakan operator `IS NULL`. Setelah percobaan selesai, query dikembalikan menjadi `IS NULL`.
 
-### Eksperimen 2: Menghapus buku PBO-001
+### Eksperimen 2: Meminjamkan buku kepada anggota yang sama sampai empat kali
 
-**Yang terlihat:** penghapusan ditolak dan muncul pesan "Buku tidak dapat dihapus karena sudah memiliki riwayat peminjaman." disertai detail penyebab dari MySQL.
+**Pesan yang muncul:** `"Siti Ekarina Septianor sudah meminjam 3 buku. Kembalikan salah satu buku terlebih dahulu."`
 
-**Mengapa ditolak:** buku `PBO-001` sudah dipakai di tabel peminjaman. Kolom `id_buku` pada tabel peminjaman memiliki _foreign key_ ke tabel `buku`, sehingga MySQL menolak `DELETE` agar tidak ada riwayat peminjaman yang kehilangan bukunya.
+**Kelas yang menghasilkan:** `PeminjamanService`. Aturan batas maksimal 3 buku diperiksa di dalam method `pinjam()` pada `PeminjamanService` dan dilempar sebagai `AturanPeminjamanException`. `PeminjamanController` menangkap pengecualian tersebut, lalu `PanelPeminjaman` menampilkannya sebagai dialog peringatan (`JOptionPane.WARNING_MESSAGE`).
 
-**Asal pesan:** MySQL melempar `SQLIntegrityConstraintViolationException`. Exception ini ditangkap di `BukuDaoJdbc.hapus()` lalu dibungkus menjadi `DataAksesException` dengan pesan yang ramah. Pesan itu diteruskan sampai `jalankan()` di `BukuController`, yang menampilkannya lewat `view.tampilkanKesalahan(...)`, ditambah baris "Detail" dari penyebab aslinya.
+### Eksperimen 3: Mengembalikan buku setelah jatuh tempo, lalu membuka tab Buku
 
-### Eksperimen 3: Menghentikan MySQL (Stop di Laragon), lalu klik Cari
+**Yang terlihat:** Muncul dialog informasi beserta keterangan nominal denda keterlambatan (Rp1.000 per hari setelah jatuh tempo), dan ketika berpindah ke tab **Buku**, stok buku yang dikembalikan sudah otomatis bertambah 1.
 
-**Yang terlihat:** aplikasi tidak berhenti, tetapi muncul dialog kesalahan "Data buku gagal dibaca." dengan baris "Detail" berisi pesan _Communications link failure_ dari JDBC. Setelah MySQL dijalankan kembali, tombol Cari berfungsi normal.
+**Alasannya:** `PeminjamanService` memperbarui kolom `tanggal_kembali` dan `denda` sekaligus menambah stok buku di database saat transaksi pengembalian berhasil. Ketika tab **Buku** dibuka, event `stateChanged` pada `halamanTab` menjalankan `bukuController::muatData`, sehingga data terbaru langsung dibaca ulang dari database tanpa perlu menekan tombol penyegar.
 
-**Alasannya:** `Database.buka()` melempar `SQLException` karena tidak bisa tersambung ke server. `BukuDaoJdbc.query()` membungkusnya menjadi `DataAksesException("Data buku gagal dibaca.", e)`, lalu `jalankan()` di controller menangkapnya dan menampilkan pesan kepada pengguna, sehingga aplikasi tetap berjalan.
+## Jawaban Eksperimen Tugas 2
 
-### Eksperimen 4: `UPDATE` lewat HeidiSQL, lalu klik Cari
+### Eksperimen 1: Status Terlambat untuk 01/09/2026 sampai 30/09/2026
 
-**Perintah:** `UPDATE buku SET judul = 'Pro Git Edisi 2' WHERE kode = 'GIT-001'`
+**Alasan hasilnya bisa berbeda di hari lain:** Status **Terlambat** ditentukan dengan membandingkan `jatuh_tempo` terhadap tanggal acuan (`LocalDate.now()` / hari ini) untuk peminjaman yang `tanggal_kembali`-nya masih `NULL`. Karena tanggal acuan berubah setiap hari, peminjaman yang hari ini belum melewati jatuh tempo akan otomatis masuk kategori **Terlambat** pada hari-hari berikutnya. Selain itu, buku yang sudah dikembalikan pada hari lain tidak akan muncul lagi pada penyaring status ini.
 
-**Yang terlihat:** setelah klik Cari, judul buku `GIT-001` di tabel langsung berubah menjadi "Pro Git Edisi 2".
+### Eksperimen 2: Membuka file CSV di Excel
 
-**Alasannya:** aplikasi tidak menyimpan salinan data di memori. Setiap kali Cari ditekan, controller memanggil DAO, dan DAO menjalankan `SELECT` baru ke MySQL sehingga data yang tampil selalu yang terbaru di database, termasuk perubahan dari luar aplikasi. Perubahan di HeidiSQL dan aplikasi memakai sumber data yang sama.
+**Yang terlihat:** Seluruh kolom terpisah rapi di Microsoft Excel, dan kolom **Denda** terbaca sebagai angka murni sehingga dapat langsung dijumlahkan menggunakan rumus `SUM`.
 
-### Eksperimen 5: Mengganti kembali menjadi `BukuDaoMemori.denganContoh()`
+**Alasannya:** Nilai denda pada `BarisLaporanTableModel` dan `RekapBukuTableModel` disimpan dan dikembalikan sebagai tipe numerik (`Long`), sehingga `EksporCsv` menulis angka mentah (misalnya `3000`) ke file CSV, bukan teks berformat `"Rp3.000"`. Format mata uang Rupiah hanya diterapkan pada lapisan tampilan tabel melalui `RupiahRenderer`.
 
-**Yang terlihat:** aplikasi tetap berjalan walaupun MySQL mati. Tabel hanya berisi buku contoh dari memori, dan perubahan data hilang setelah aplikasi ditutup.
+### Eksperimen 3: Cetak ke Microsoft Print to PDF
 
-**Alasannya:** `BukuDaoMemori` tidak memakai `Database` maupun JDBC sama sekali, sehingga tidak bergantung pada MySQL. Ini membuktikan view dan controller hanya mengenal interface `BukuDao`, jadi penyimpanan dapat diganti hanya dengan mengubah satu baris di `AplikasiBuku`. Setelah percobaan, baris tersebut dikembalikan menjadi `new BukuDaoJdbc()`.
+**Yang terlihat:** File PDF yang dihasilkan memuat judul `"SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09/2026"` di bagian atas dan nomor halaman `"Halaman 1"` di bagian bawah halaman.
+
+**Alasannya:** `LaporanController` menyusun teks judul berdasarkan jenis laporan aktif beserta rentang tanggal penyaringnya, lalu `PanelLaporan` mengirimkannya ke method `JTable.print(...)` menggunakan `MessageFormat` sebagai _header_ dan _footer_ pencetakan.
 
 ## Deklarasi Penggunaan AI
 
-Dalam pengerjaan tugas individual P12 ini saya menggunakan ChatGPT sebagai alat bantu untuk memahami materi, mencari penyebab kesalahan kode, dan memperbaiki penjelasan jawaban eksperimen.
+Dalam pengerjaan tugas individual P14 ini saya menggunakan Claude dan Google Gemini sebagai alat bantu untuk membuat `PanelPeminjaman`, `PanelLaporan`, dan `JendelaUtama` beserta file `.form`, kelas pendukung tampilan, mendiagnosis kesalahan, serta menyusun draf README dan jawaban eksperimen.
 
-Kode tetap saya jalankan dan periksa sendiri menggunakan NetBeans. Saya juga mempelajari kembali hasilnya agar memahami fungsi setiap bagian program.
-
----
+Kode tetap saya jalankan dan periksa sendiri menggunakan NetBeans.
