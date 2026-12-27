@@ -14,7 +14,7 @@ package id.ac.uniska.pbo2.p08.uts.b;
  */
 public final class Validator {
 
-    private static final long HARGA_MIN = 100;
+    private static final long HARGA_MIN = 1;
     private static final long HARGA_MAKS = 10_000_000;
 
     private Validator() {
@@ -54,7 +54,7 @@ public final class Validator {
         }
         long nilai = Long.parseLong(teks.trim());
         if (nilai < HARGA_MIN || nilai > HARGA_MAKS) {
-            return "Harga harus berisi angka tanpa titik, contoh: 15000";
+            return "Harga harus angka 1 sampai 10000000";
         }
         return null;
     }

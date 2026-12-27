@@ -113,7 +113,7 @@ public class BarangTableModel extends AbstractTableModel {
     }
 
     public double diskon() {
-        return total() >= BATAS_DISKON ? total() * PERSEN_DISKON : 0;
+        return total() >= BATAS_DISKON ? Math.floor(total() * PERSEN_DISKON) : 0;
     }
 
     public double bayar() {

@@ -35,7 +35,7 @@ public class UjiValidator {
 
         cek("Harga kosong", Validator.harga(""), false);
         cek("Harga berisi huruf", Validator.harga("abc"), false);
-        cek("Harga terlalu kecil", Validator.harga("50"), false);
+        cek("Harga terlalu kecil", Validator.harga("0"), false);
         cek("Harga terlalu besar", Validator.harga("20000000"), false);
         cek("Harga benar", Validator.harga("15000"), true);
 

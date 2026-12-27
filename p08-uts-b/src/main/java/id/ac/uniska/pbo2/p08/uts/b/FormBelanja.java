@@ -29,8 +29,6 @@ public class FormBelanja extends javax.swing.JFrame {
      
      // Dibuat sebelum initComponents() karena dipakai sebagai model JTable
     private final BarangTableModel model = new BarangTableModel();
-        // Deklarasikan di sini
-    private int barisEdit = -1;
 
     /**
      * Creates new form FormBelanja
@@ -39,15 +37,6 @@ public class FormBelanja extends javax.swing.JFrame {
         initComponents();
         
        
-        java.awt.GridBagConstraints gbc = new java.awt.GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = 9;
-        gbc.gridwidth = 2;
-        gbc.weighty = 1.0;
-        gbc.fill = java.awt.GridBagConstraints.VERTICAL;
-
-        formPanel.add(new javax.swing.JPanel(), gbc);
-        
          // Placeholder
         namaBarangField.putClientProperty("JTextField.placeholderText", "Contoh: Pulpen");
         hargaField.putClientProperty("JTextField.placeholderText", "Tanpa titik, contoh 15000");
@@ -67,11 +56,9 @@ public class FormBelanja extends javax.swing.JFrame {
         }
         
         getRootPane().setDefaultButton(tambahButton); // Enter = Tambah
-        isiContoh();
         perbaruiRingkasan();
-//        setSize(900, 480);
-        setLocationRelativeTo(null);
-        pack(); // menghitung ulang komponen untuk ukuran keseluruhan
+        pack();
+        setLocationRelativeTo(null); // setelah pack agar tepat di tengah
         
     }
 
@@ -91,16 +78,15 @@ public class FormBelanja extends javax.swing.JFrame {
         namaPesanLabel = new javax.swing.JLabel();
         kategoriLabel = new javax.swing.JLabel();
         kategoriCombo = new javax.swing.JComboBox<>();
-        kategoriPesanLabel = new javax.swing.JLabel();
         hargaLabel = new javax.swing.JLabel();
         hargaField = new javax.swing.JTextField();
         hargaPesanLabel = new javax.swing.JLabel();
         jumlahLabel = new javax.swing.JLabel();
         jumlahSpinner = new javax.swing.JSpinner();
-        jumlahPesanLabel = new javax.swing.JLabel();
         tombolPanel = new javax.swing.JPanel();
         tambahButton = new javax.swing.JButton();
         bersihkanButton = new javax.swing.JButton();
+        pengisiPanel = new javax.swing.JPanel();
         tabelPanel = new javax.swing.JPanel();
         tabelScroll = new javax.swing.JScrollPane();
         barangTable = new javax.swing.JTable();
@@ -123,11 +109,6 @@ public class FormBelanja extends javax.swing.JFrame {
         formPanel.add(namaBarangLabel, gridBagConstraints);
 
         namaBarangField.setColumns(24);
-        namaBarangField.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                namaBarangFieldFocusLost(evt);
-            }
-        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -160,12 +141,6 @@ public class FormBelanja extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         formPanel.add(kategoriCombo, gridBagConstraints);
 
-        kategoriPesanLabel.setText(" ");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        formPanel.add(kategoriPesanLabel, gridBagConstraints);
-
         hargaLabel.setDisplayedMnemonic('H');
         hargaLabel.setLabelFor(hargaField);
         hargaLabel.setText("Harga (Rp)");
@@ -184,8 +159,9 @@ public class FormBelanja extends javax.swing.JFrame {
 
         hargaPesanLabel.setText(" ");
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 7;
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         formPanel.add(hargaPesanLabel, gridBagConstraints);
 
         jumlahLabel.setDisplayedMnemonic('J');
@@ -206,12 +182,6 @@ public class FormBelanja extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
         formPanel.add(jumlahSpinner, gridBagConstraints);
 
-        jumlahPesanLabel.setText(" ");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 5;
-        formPanel.add(jumlahPesanLabel, gridBagConstraints);
-
         tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         tambahButton.setText("Tambah");
@@ -228,6 +198,13 @@ public class FormBelanja extends javax.swing.JFrame {
         gridBagConstraints.gridwidth = 2;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         formPanel.add(tombolPanel, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 9;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.VERTICAL;
+        gridBagConstraints.weighty = 1.0;
+        formPanel.add(pengisiPanel, gridBagConstraints);
 
         getContentPane().add(formPanel, java.awt.BorderLayout.WEST);
 
@@ -255,9 +232,6 @@ public class FormBelanja extends javax.swing.JFrame {
         bersihkan();
     }//GEN-LAST:event_bersihkanButtonActionPerformed
 
-    private void namaBarangFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_namaBarangFieldFocusLost
-        // TODO add your handling code here:
-    }//GEN-LAST:event_namaBarangFieldFocusLost
 
     
     // ===== Method bantu =====
@@ -298,7 +272,7 @@ public class FormBelanja extends javax.swing.JFrame {
     
     private boolean periksaNama() {
         return tandai(namaBarangField, namaPesanLabel,
-                Validator.namaBarang(namaBarangField.getText(), model, barisEdit));
+                Validator.namaBarang(namaBarangField.getText(), model, -1));
     }
 
     private boolean periksaHarga() {
@@ -324,13 +298,6 @@ public class FormBelanja extends javax.swing.JFrame {
                 + ", bayar " + Rupiah.format(model.bayar()));
     }
 
-    private void isiContoh() {
-        model.tambah(new Barang("Pulpen", KategoriBarang.ALAT_TULIS, 3500, 4));
-        model.tambah(new Barang("Buku Tulis", KategoriBarang.ALAT_TULIS, 6000, 10));
-        model.tambah(new Barang("Tas Bekal", KategoriBarang.LAINNYA, 26000, 1));
-        model.tambah(new Barang("Spidol", KategoriBarang.ALAT_TULIS, 12500, 2));
-    }
-    
     /**
      * @param args the command line arguments
      */
@@ -348,14 +315,13 @@ public class FormBelanja extends javax.swing.JFrame {
     private javax.swing.JLabel hargaLabel;
     private javax.swing.JLabel hargaPesanLabel;
     private javax.swing.JLabel jumlahLabel;
-    private javax.swing.JLabel jumlahPesanLabel;
     private javax.swing.JSpinner jumlahSpinner;
     private javax.swing.JComboBox<KategoriBarang> kategoriCombo;
     private javax.swing.JLabel kategoriLabel;
-    private javax.swing.JLabel kategoriPesanLabel;
     private javax.swing.JTextField namaBarangField;
     private javax.swing.JLabel namaBarangLabel;
     private javax.swing.JLabel namaPesanLabel;
+    private javax.swing.JPanel pengisiPanel;
     private javax.swing.JLabel ringkasanLabel;
     private javax.swing.JPanel tabelPanel;
     private javax.swing.JScrollPane tabelScroll;
